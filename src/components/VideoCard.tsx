@@ -1,11 +1,13 @@
 import {Button, Card, Grid, Stack, Text, useToast} from '@sanity/ui'
 import type {ReactNode} from 'react'
-import {Preview, useClient, useSchema} from 'sanity'
+import {useClient, useSchema} from 'sanity'
 import type {SanityDocument} from 'sanity'
 import {Feedback} from 'sanity-plugin-utils'
 
 import {youTubeVideoType} from '../schemaTypes/youTubeVideoType'
 import type {YouTubeVideoDetails} from '../types'
+
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 function getHighestResolutionThumbnail(
   thumbnails: Record<string, {url: string; width: number; height: number}>,
