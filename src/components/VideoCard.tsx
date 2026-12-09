@@ -1,11 +1,19 @@
 import {Button, Card, Grid, Stack, Text, useToast} from '@sanity/ui'
 import type {ReactNode} from 'react'
-import {Preview, useClient, useSchema} from 'sanity'
+import {lazy, Suspense} from 'react'
+import {useClient, useSchema} from 'sanity'
 import type {SanityDocument} from 'sanity'
 import {Feedback} from 'sanity-plugin-utils'
 
 import {youTubeVideoType} from '../schemaTypes/youTubeVideoType'
 import type {YouTubeVideoDetails} from '../types'
+
+// Studio v7 only exports `Preview` from this internals entry, which must stay out of the Studio's initial load
+const Preview = lazy(() =>
+  import('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy').then(
+    (mod) => ({default: mod.Preview}),
+  ),
+)
 
 function getHighestResolutionThumbnail(
   thumbnails: Record<string, {url: string; width: number; height: number}>,
@@ -125,7 +133,9 @@ export function VideoCard({
                 This video has already been imported
               </Text>
               <Card border>
-                <Preview schemaType={schemaType} value={existingDocument} layout="default" />
+                <Suspense fallback={null}>
+                  <Preview schemaType={schemaType} value={existingDocument} layout="default" />
+                </Suspense>
               </Card>
             </Stack>
           </Card>

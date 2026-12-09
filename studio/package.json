@@ -7,10 +7,10 @@
     "start": "sanity start"
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sanity": "^5.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
     "sanity-plugin-youtube-documents": "workspace:*",
-    "styled-components": "^6.1.19"
+    "styled-components": "^6.7.0"
   }
 }
