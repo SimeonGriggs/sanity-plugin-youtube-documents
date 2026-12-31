@@ -5,6 +5,15 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 3.0.0 (2026-12-31)
+
+- feat!: support Sanity Studio v6 and v7 ([30c5964](https://github.com/SimeonGriggs/sanity-plugin-youtube-documents/commit/30c5964))
+
+### BREAKING CHANGE
+
+- Requires Sanity Studio 6.27 or later, or Studio 7. The package is ESM only
+  and needs Node.js 22.12 or later.
+
 ## <small>2.0.1 (2026-01-15)</small>
 
 - Merge pull request #6 from SimeonGriggs/fix/trusted-publishing ([9770003](https://github.com/SimeonGriggs/sanity-plugin-youtube-documents/commit/9770003)), closes [#6](https://github.com/SimeonGriggs/sanity-plugin-youtube-documents/issues/6)
